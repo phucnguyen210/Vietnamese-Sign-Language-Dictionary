@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Từ điển Ngôn ngữ Kí hiệu - Tiếng Việt</title>
+
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <link rel="shortcut icon" href="static/icons8-translate-text-96.png">
+    <style>
+        /* CSS tùy chỉnh bổ sung cho giao diện chuyên nghiệp */
+        body {
+            background-color: #f7f9fc; /* Màu nền nhẹ nhàng */
+        }
+
+        .custom-navbar {
+            background-color: #1a73e8; /* Màu xanh lam chuyên nghiệp */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .custom-navbar h2 {
+            color: white;
+            font-weight: 600;
+        }
+
+        .main-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Bóng đổ nổi bật hơn */
+        }
+
+        .root-header h4 {
+            font-weight: 600;
+            color: #1a73e8;
+            margin-bottom: 20px;
+        }
+
+        .change_icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fa-exchange {
+            color: #1a73e8;
+            transition: transform 0.3s;
+        }
+
+        .fa-exchange:hover {
+            transform: rotate(180deg); /* Hiệu ứng xoay khi hover */
+            color: #0d47a1;
+        }
+
+        .translate-box {
+            border: 2px dashed #bbdefb; /* Viền mờ hơn, chuyên nghiệp hơn */
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f0f6ff;
+        }
+        
+        /* Cải tiến cho khối input và button */
+        .input-group-lg .form-control {
+            height: 50px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer chuyên nghiệp */
+        .custom-footer {
+            background-color: #333333;
+            color: #cccccc;
+            padding: 15px 0;
+            margin-top: 40px;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact i {
+            font-size: 24px;
+            margin: 0 10px;
+            color: #1a73e8;
+            transition: color 0.3s;
+        }
+        .contact i:hover {
+            color: #ffffff;
+        }
+    </style>
+
+</head>
+
+<body>
+    <nav class="navbar custom-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="static/logo.jpg" alt="Logo" style="float: left; width:50px; height: auto; margin-right: 15px;">
+                <h2 class="mt-1 mb-1">Từ điển Ngôn ngữ Kí hiệu - Tiếng Việt</h2>
+            </a>
+        </div>
+    </nav>
+    <div class="clearfix"></div>
+    <div class='container mt-5'>
+
+        <div class='main vn-sl'>
+            <div class="main-card">
+                <div class='row title root-header'>
+                    <div class='col-sm-5' style="text-align: center;">
+                        <h4>Tiếng Việt</h4>
+                    </div>
+
+                    <div class='col-sm-2 change_icon'>
+                        <i class="fa fa-exchange pt-1" aria-hidden="true" style="font-size: 30px; cursor: pointer;"></i>
+                    </div>
+
+                    <div class='col-sm-5' style="text-align: center;">
+                        <h4>Ngôn ngữ kí hiệu</h4>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+
+                    <div class='col-sm-6 root_content p-3' style="text-align: center; ">
+
+                        <div class="input-group input-group-lg">
+                            <input class="form-control" type="text" placeholder="Nhập từ tiếng Việt">
+                        </div>
+                        <button type="button" class="btn btn-primary btn-lg dich-vn-sl mb-3" style="width: 100%;">
+                            <i class="fa fa-search mr-2"></i> Dịch
+                        </button>
+
+                    </div>
+
+                    <div class='col-sm-6 translate-box translate'>
+                        <h5 class="text-muted">Kết quả dịch sẽ hiển thị ở đây (Video)</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class='main sl-vn' style="display:none;">
+             <div class="main-card">
+                <div class='row title root-header'>
+                    <div class='col-sm-5' style="text-align: center;">
+                        <h4>Ngôn ngữ kí hiệu</h4>
+                    </div>
+
+                    <div class='col-sm-2 change_icon'>
+                        <i class="fa fa-exchange pt-1" aria-hidden="true" style="font-size: 30px; cursor: pointer;"></i>
+                    </div>
+
+                    <div class='col-sm-5' style="text-align: center;">
+                        <h4>Tiếng Việt</h4>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class='col-sm-6 translate-box p-3' style="border: 2px solid #1a73e8;">
+
+                        <div class='show_video mb-3'>
+                            <video id="vid2" controls src="#" style="width:100%; max-height: 260px; border-radius: 8px; background-color: #cccccc;"></video>
+                        </div>
+
+                        <div class="d-flex justify-content-center flex-wrap mb-3">
+                            <label for="upload" class="btn btn-warning mr-3 mb-2" style="font-weight: 550; cursor: pointer;">
+                                <i class="fa fa-upload mr-2"></i> Tải file video
+                            </label>
+                            <input id='upload' type="file" name="file[]" class="file_multi_video" accept="video/*" style="display: none;">
+
+                            <button id='open_cam' type="button" class="btn btn-success mb-2" data-toggle="modal" data-target="#myModal">
+                                <i class="fa fa-video-camera mr-2"></i> Quay trực tuyến
+                            </button>
+                        </div>
+                        
+                        <button id='predict' type="button" class="btn btn-primary btn-lg btn_d" style="width: 100%;">
+                            <i class="fa fa-magic mr-2"></i> Dịch Ngôn ngữ Kí hiệu
+                        </button>
+                    </div>
+
+                    <div class='col-sm-6 translate-box root_content2'>
+
+                        <h3 id='label' style="padding-top: 20%; color: #333;"></h3>
+                        <h3 id='conff' style="padding-top: 5%; color: #1a73e8;"></h3>
+                        <p class="text-muted mt-4">Kết quả dịch Tiếng Việt sẽ hiển thị ở đây.</p>
+
+                    </div>
+                </div>
+             </div>
+        </div>
+    </div>
+    <div class="modal fade" id="myModal">
+        <div class="modal-dialog modal-lg" style="max-width:650px">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h4 class="modal-title">Quay trực tuyến</h4>
+                    <button id='close_camera' type="button" class="close text-white" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body text-center">
+                    <video id="vid1" controls autoplay muted style="width: 100%; max-width: 600px; border-radius: 8px;"></video>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <i id="btnStart" class="fa fa-video-camera" aria-hidden="true" style="font-size: 35px; color: #28a745; cursor: pointer;"></i>
+
+                    <i id="btnStop" class="fa fa-stop" aria-hidden="true" style='font-size: 35px; display:none; color: #dc3545; cursor: pointer;'></i>
+
+                    <button id='preview' type="button" class="btn btn-warning ml-4" style='font-size: 16px; font-weight: 550;'>
+                        <i class="fa fa-eye mr-2"></i>Xem trước
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid custom-footer">
+        <div class="text-center">
+            <h5 class="mt-2" style="color: #ffffff;">Copyright: VuDucManh - HUMG</h5>
+
+            <div class="contact mb-2">
+                <i class="fa fa-facebook-square " aria-hidden="true "></i>
+                <i class="fa fa-youtube-play " aria-hidden="true "></i>
+                <i class="fa fa-github " aria-hidden="true "></i>
+                <i class="fa fa-envelope-o " aria-hidden="true "></i>
+            </div>
+
+            <div style="color: #ffc107; ">
+                <h6 class="mt-2">Vesion: Beta 2.2</h6>
+            </div>
+        </div>
+    </div>
+    <script>
+        // (Giữ nguyên toàn bộ logic JavaScript của bạn ở đây, nó đã được tối ưu)
+        let constraintObj = {
+            audio: false,
+            video: {
+                facingMode: "user",
+                width: {
+                    min: 540,
+                    ideal: 540,
+                    max: 540
+                },
+                height: {
+                    min: 360,
+                    ideal: 360,
+                    max: 360
+                }
+            }
+        };
+
+        $('#close_camera').click(function() {
+            try {
+                if (window.localStream) {
+                    window.localStream.getTracks().forEach((track) => {
+                        track.stop();
+                    });
+                }
+            } catch (e) {
+                console.error("Lỗi khi đóng camera:", e);
+            }
+        });
+
+        $("#upload").change(function() {
+            var fileInput = document.getElementById('upload');
+            if (fileInput.files.length > 0) {
+                var fileUrl = window.URL.createObjectURL(fileInput.files[0]);
+                $("#vid2").attr("src", fileUrl);
+            }
+        });
+
+
+        $('#open_cam').click(function() {
+
+
+            if (navigator.mediaDevices === undefined) {
+                navigator.mediaDevices = {};
+                navigator.mediaDevices.getUserMedia = function(constraintObj) {
+                    let getUserMedia = navigator.webkitGetUserMedia || navigator.mozGetUserMedia;
+                    if (!getUserMedia) {
+                        return Promise.reject(new Error('getUserMedia is not implemented in this browser'));
+                    }
+                    return new Promise(function(resolve, reject) {
+                        getUserMedia.call(navigator, constraintObj, resolve, reject);
+                    });
+                }
+            } else {
+                navigator.mediaDevices.enumerateDevices()
+                    .then(devices => {
+
+                        devices.forEach(device => {
+                            console.log(device.kind.toUpperCase(), device.label);
+                        })
+                    })
+                    .catch(err => {
+                        console.log(err.name, err.message);
+                    })
+            }
+
+            navigator.mediaDevices.getUserMedia(constraintObj)
+                .then(function(mediaStreamObj) {
+                    window.localStream = mediaStreamObj;
+                    let video = document.getElementById("vid1");
+                    if ("srcObject" in video) {
+                        video.srcObject = mediaStreamObj;
+                    } else {
+                        video.src = window.URL.createObjectURL(mediaStreamObj);
+                    }
+
+                    video.onloadedmetadata = function(ev) {
+                        video.play();
+                    };
+
+                    let vidSave = document.getElementById("vid2");
+                    let mediaRecorder = new MediaRecorder(mediaStreamObj);
+                    let chunks = [];
+
+                    $('#btnStart').click(function() {
+                        mediaRecorder.start();
+                        $('#btnStop').css('display', 'inline');
+                        $('#btnStart').css('display', 'none');
+                    });
+
+                    $('#btnStop').click(function() {
+                        mediaRecorder.stop();
+                        $('#btnStart').css('display', 'inline');
+                        $('#btnStop').css('display', 'none');
+
+                    });
+
+                    mediaRecorder.ondataavailable = function(ev) {
+                        chunks.push(ev.data);
+                    }
+                    mediaRecorder.onstop = (ev) => {
+                        let blob = new Blob(chunks, {
+                            'type': 'video/webm'
+                        });
+                        chunks = [];
+                        let videoURL = window.URL.createObjectURL(blob);
+                        vidSave.src = videoURL;
+                    }
+                    $('#preview').click(function() {
+                        // Không dùng alert
+                        console.log('Chế độ xem trước');
+                    });
+                })
+                .catch(function(err) {
+                    console.log(err.name, err.message);
+                });
+        });
+
+        $("#predict").click(async function() {
+            try {
+                let vidSave = document.getElementById("vid2");
+                if (!vidSave.src || vidSave.src === window.location.href + "#") {
+                    console.error("Không có video để dự đoán.");
+                    // Có thể thêm thông báo cho người dùng ở đây
+                    return;
+                }
+
+                let blod_data = await fetch(vidSave.src).then(r => r.blob());
+
+                console.log("Gửi video tới server...");
+
+                let size_file = blod_data.size * 1e-6; // covert byte to MB
+                if (size_file > 10) {
+                    console.error("Kích thước file quá lớn: " + size_file.toFixed(2) + " MB");
+                    return;
+                }
+
+                let loading = '<div class="spinner-border text-primary" role="status" style="margin-top:25%;"><span class="sr-only">Loading...</span></div>';
+                $('.root_content2').empty();
+                $('.root_content2').append(loading);
+                
+                var reader = new FileReader();
+                reader.readAsDataURL(blod_data);
+                reader.onloadend = function() {
+                    let base64data = reader.result;
+
+                    url_send = '/slvn';
+
+                    if (vidSave.duration > 5.2) {
+                        url_send = '/slvn-sequence'
+                    }
+                    
+                    $.ajax({
+                        url: url_send,
+                        type: 'POST',
+                        dataType: 'json',
+                        data: {
+                            data: base64data
+                        },
+                        success: function(result) {
+                            if (result['success'] == 'true') {
+                                $('.root_content2').empty();
+                                $('.root_content2').append('<h3 id="label" style="padding-top: 20%;"></h3>');
+                                $('.root_content2').append('<h3 id="conff" style="padding-top: 5%;"></h3>');
+
+                                let label = document.getElementById("label");
+                                let conff = document.getElementById("conff");
+
+                                label.innerText = "Từ: " + result['label'];
+                                let xs = parseFloat(result['conff']);
+                                xs = xs * 100;
+                                xs = xs.toFixed(2);
+                                conff.innerText = "Xác suất: " + xs + " %";
+                            } else {
+                                $('.root_content2').empty().append('<h5 class="text-danger mt-5">Lỗi dự đoán.</h5>');
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error("Lỗi Ajax (predict):", error);
+                            $('.root_content2').empty().append('<h5 class="text-danger mt-5">Lỗi kết nối server.</h5>');
+                        }
+                    });
+                };
+            } catch (e) {
+                console.error("Lỗi khi gửi video:", e);
+                $('.root_content2').empty().append('<h5 class="text-danger mt-5">Lỗi xử lý video.</h5>');
+            }
+        });
+
+        $(document).ready(function() {
+            var status = 0;
+            $('.fa-exchange').click(function() {
+                if (status == 0) {
+                    $(".vn-sl").css('display', 'none');
+                    $(".sl-vn").css('display', 'block');
+                    status = 1;
+                } else {
+                    status = 0;
+                    $(".vn-sl").css('display', 'block');
+                    $(".sl-vn").css('display', 'none');
+                }
+            });
+
+            // Xóa alert không cần thiết
+            // $(document).ajaxStart(function() { ... }).ajaxStop(function() { ... });
+
+            $(".dich-vn-sl").click(function() {
+                var word = $('.form-control').val();
+                if (!word) {
+                    // Không gửi nếu không có từ
+                    return;
+                }
+
+                let loading = '<div class="spinner-border text-primary" role="status" style="margin-top:25%;"><span class="sr-only">Loading...</span></div>';
+                $('.translate').empty();
+                $('.translate').append(loading);
+
+                $.ajax({
+                    url: 'vnsl',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        keyword: word
+                    },
+                    success: function(result) {
+                        if (result['success'] == 'true') {
+                            $('.translate').empty();
+                            
+                            // -------------------------------------------------------------
+                            // CHỈ CÒN VIMEO
+                            // -------------------------------------------------------------
+                            let src_data = result['src']; 
+                            
+                            // Chúng ta giả định src_data luôn là ID số (ví dụ: "657533470")
+                            let embed_url = "https://player.vimeo.com/video/" + src_data;
+
+                            let frame = "<iframe width='100%' height='350px' src='" + embed_url + "' frameborder='0' allow='autoplay; fullscreen; picture-in-picture' allowfullscreen style='border-radius: 8px;'></iframe>";
+                            // -------------------------------------------------------------
+                            
+                            $('.translate').append(frame);
+                        } else {
+                            $('.translate').empty();
+                            $('.translate').append('<h5 class="text-danger mt-5">Không tìm thấy kết quả. Vui lòng kiểm tra lại chính tả.</h5>');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Lỗi Ajax (vnsl):", error);
+                        $('.translate').empty();
+                        $('.translate').append('<h5 class="text-danger mt-5">Lỗi kết nối server. Vui lòng thử lại.</h5>');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
